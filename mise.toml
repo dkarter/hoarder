@@ -1,0 +1,30 @@
+[tools]
+"github:crate-ci/committed" = "latest"
+dprint = "latest"
+fnox = "latest"
+gitleaks = "latest"
+lefthook = "latest"
+pitchfork = "latest"
+
+[hooks]
+postinstall = "lefthook install"
+
+[tasks.fmt]
+description = "Formats all supported files"
+run = "dprint fmt"
+
+[tasks.fmt-check]
+description = "Checks formatting and fails on differences"
+run = "dprint check"
+
+[tasks.node1]
+description = "Starts node n1 for local clustering"
+run = "iex --name n1@127.0.0.1 --cookie hoarder -S mix"
+
+[tasks.node2]
+description = "Starts node n2 for local clustering"
+run = "iex --name n2@127.0.0.1 --cookie hoarder -S mix"
+
+[tasks.node3]
+description = "Starts node n3 for local clustering"
+run = "iex --name n3@127.0.0.1 --cookie hoarder -S mix"
