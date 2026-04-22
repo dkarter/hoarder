@@ -1,6 +1,8 @@
 defmodule Hoarder.Experiment.Client do
   use GenServer
 
+  require Logger
+
   @type state :: %{client_id: term()}
 
   @spec start_link(keyword()) :: GenServer.on_start()
@@ -28,6 +30,8 @@ defmodule Hoarder.Experiment.Client do
         result =
           receive do
             {:pong, ^ref, pong_payload} ->
+              Logger.info(fn -> "got pong from #{inspect(pong_payload.responder_client_id)}" end)
+
               {:ok,
                %{
                  requester_client_id: state.client_id,
@@ -51,6 +55,8 @@ defmodule Hoarder.Experiment.Client do
 
   @impl true
   def handle_info({:ping, from_pid, ref, from_client_id, from_node}, state) do
+    Logger.info(fn -> "got ping from #{inspect(from_client_id)}" end)
+
     send(from_pid, {
       :pong,
       ref,
