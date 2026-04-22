@@ -11,6 +11,7 @@ defmodule Hoarder.Application do
       [
         cluster_supervisor_child(),
         {Horde.Registry, [name: Hoarder.Registry, keys: :unique, members: :auto]},
+        {Hoarder.HordeCrdtTracer, [crdt_name: Hoarder.Registry.Crdt]},
         {DynamicSupervisor, strategy: :one_for_one, name: Hoarder.ClientSupervisor}
       ]
       |> Enum.reject(&is_nil/1)
